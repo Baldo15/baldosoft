@@ -27,14 +27,26 @@ final class Database
 
         $config = require __DIR__ . '/config.php';
         $db     = $config['db'];
+        $driver = $db['driver'] ?? 'pgsql';
 
-        $dsn = sprintf(
-            'mysql:host=%s;port=%d;dbname=%s;charset=%s',
-            $db['host'],
-            $db['port'],
-            $db['name'],
-            $db['charset'],
-        );
+        if ($driver === 'mysql') {
+            $dsn = sprintf(
+                'mysql:host=%s;port=%d;dbname=%s;charset=%s',
+                $db['host'],
+                $db['port'],
+                $db['name'],
+                $db['charset'],
+            );
+        } else {
+            // PostgreSQL: fijamos la codificación del cliente a UTF-8 para las tildes.
+            $dsn = sprintf(
+                "pgsql:host=%s;port=%d;dbname=%s;options='--client_encoding=%s'",
+                $db['host'],
+                $db['port'],
+                $db['name'],
+                $db['charset'],
+            );
+        }
 
         try {
             self::$instance = new PDO($dsn, $db['user'], $db['pass'], [
@@ -44,7 +56,7 @@ final class Database
             ]);
         } catch (PDOException $e) {
             throw new RuntimeException(
-                'No se pudo conectar a la base de datos. Verifica que MySQL esté activo en XAMPP y que la base "balosoft" exista.',
+                'No se pudo conectar a la base de datos. Verifica que PostgreSQL esté activo y que la base "balosoft" exista.',
                 (int) $e->getCode(),
                 $e,
             );

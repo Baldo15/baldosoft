@@ -8,38 +8,37 @@ use Balosoft\Auth;
 
 Auth::requireLogin();
 
-$user = Auth::user();
-?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio · <?= e(config()['app']['name']) ?></title>
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
-</head>
-<body class="app-body">
-    <header class="topbar">
-        <div class="topbar-brand">
-            <div class="auth-logo auth-logo-sm">B</div>
-            <span>Balosoft</span>
-        </div>
-        <div class="topbar-user">
-            <span><?= e($user['nombre']) ?></span>
-            <a class="btn btn-ghost" href="<?= e(url('logout.php')) ?>">Cerrar sesión</a>
-        </div>
-    </header>
+$user   = Auth::user();
+$titulo = 'Inicio';
+$activo = 'inicio';
 
-    <main class="app-main">
-        <div class="card welcome">
-            <h1>¡Bienvenido, <?= e($user['nombre']) ?>!</h1>
-            <p>Has iniciado sesión en <strong>Balosoft</strong>.</p>
-            <ul class="meta-list">
-                <li><span>Usuario</span><strong><?= e($user['usuario']) ?></strong></li>
-                <li><span>Correo</span><strong><?= e($user['email']) ?></strong></li>
-            </ul>
-            <p class="muted">Este es el módulo de inicio. Desde aquí se agregarán los demás módulos del sistema.</p>
+require __DIR__ . '/partials/header.php';
+?>
+    <div class="card welcome">
+        <h1>¡Bienvenido, <?= e($user['nombre']) ?>!</h1>
+        <p>Panel de control financiero de <strong>Balosoft</strong>.</p>
+        <div class="module-grid">
+            <?php if (Auth::esAdmin()): ?>
+                <a class="module-card" href="<?= e(url('empresas.php')) ?>">
+                    <h2>Empresas</h2>
+                    <p>Registra empresas rurales y urbanas.</p>
+                </a>
+                <a class="module-card" href="<?= e(url('usuarios.php')) ?>">
+                    <h2>Usuarios</h2>
+                    <p>Crea usuarios y asigna roles y fincas.</p>
+                </a>
+                <a class="module-card" href="<?= e(url('reportes.php')) ?>">
+                    <h2>Reportes</h2>
+                    <p>Resumen financiero y de producción por fechas.</p>
+                </a>
+            <?php elseif (Auth::empresaId() !== null): ?>
+                <a class="module-card" href="<?= e(url('finca.php?empresa_id=' . Auth::empresaId())) ?>">
+                    <h2>Mi finca</h2>
+                    <p>Registra animales, gastos y producción.</p>
+                </a>
+            <?php else: ?>
+                <p class="muted">Tu usuario aún no tiene una finca asignada. Contacta al administrador.</p>
+            <?php endif; ?>
         </div>
-    </main>
-</body>
-</html>
+    </div>
+<?php require __DIR__ . '/partials/footer.php'; ?>

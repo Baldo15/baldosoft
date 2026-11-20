@@ -96,7 +96,7 @@ body {
 .field input {
     width: 100%;
     padding: 11px 13px;
-    font-size: 15px;
+    font-size: 16px;
     border: 1px solid var(--border);
     border-radius: 9px;
     outline: none;
@@ -114,13 +114,14 @@ body {
     justify-content: center;
     gap: 6px;
     padding: 11px 18px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     border: none;
     border-radius: 9px;
     cursor: pointer;
     text-decoration: none;
     transition: background .15s, color .15s;
+    min-height: 42px;
 }
 
 .btn-primary {
@@ -223,3 +224,314 @@ body {
 .meta-list span { color: var(--muted); }
 
 .muted { color: var(--muted); font-size: 14px; }
+
+/* ---------- Navegación ---------- */
+.topbar-nav {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    margin: 0 24px;
+}
+
+.nav-link {
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-link:hover { background: var(--bg); color: var(--text); }
+.nav-link.is-active { background: var(--brand); color: #fff; }
+
+.app-main-wide { max-width: 1100px; }
+
+.page-head { margin-bottom: 18px; }
+.page-head h1 { margin: 0; font-size: 24px; }
+
+/* ---------- Alertas extra ---------- */
+.alert-ok {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+}
+
+/* ---------- Grid de módulos ---------- */
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.module-card {
+    display: block;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color .15s, transform .1s;
+}
+
+.module-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.module-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--brand); }
+.module-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* ---------- Grid de 2 columnas (form + listado) ---------- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Permite que las columnas se encojan por debajo del ancho del contenido
+   (necesario para que las tablas internas hagan scroll en vez de desbordar). */
+.grid-2 > *,
+.animal-top > * {
+    min-width: 0;
+}
+
+@media (max-width: 860px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .topbar { flex-wrap: wrap; }
+    .topbar-nav { order: 3; width: 100%; margin: 8px 0 0; }
+}
+
+.card h2 { margin-top: 0; font-size: 18px; }
+
+/* ---------- Casilla ---------- */
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.check input { width: 16px; height: 16px; }
+
+select {
+    width: 100%;
+    padding: 11px 13px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+}
+
+/* ---------- Tabla ---------- */
+.table-wrap { overflow-x: auto; }
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table th, .table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--muted);
+}
+
+.table tbody tr:hover { background: var(--bg); }
+
+.actions { display: flex; gap: 6px; }
+.inline { display: flex; gap: 6px; margin: 0; }
+
+.btn-sm { padding: 6px 10px; font-size: 13px; min-height: 36px; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.btn-sm:hover { background: #e2e8f0; }
+.btn-danger { color: var(--error-text); border-color: var(--error-border); background: var(--error-bg); }
+.btn-danger:hover { background: #fee2e2; }
+
+/* ---------- Badges / chips ---------- */
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-ok { background: #ecfdf5; color: #047857; }
+.badge-off { background: #f1f5f9; color: #64748b; }
+
+.chip { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.chip-rural { background: #ecfccb; color: #4d7c0f; }
+.chip-urbana { background: #e0e7ff; color: #4338ca; }
+
+.tag { font-size: 11px; color: var(--brand); font-weight: 600; }
+
+/* ---------- Fincas / ganado ---------- */
+.back-link {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+}
+.back-link:hover { color: var(--brand); }
+
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+input[type="file"] { font-size: 14px; }
+
+.thumb {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+.thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chip-pez { background: #cffafe; color: #0e7490; }
+.chip-ganado { background: #fef3c7; color: #b45309; }
+.chip-agricola { background: #dcfce7; color: #15803d; }
+.chip-sexo-M { background: #dbeafe; color: #1d4ed8; }
+.chip-sexo-H { background: #fce7f3; color: #be185d; }
+
+.badge-estado-activo { background: #ecfdf5; color: #047857; }
+.badge-estado-vendido { background: #e0e7ff; color: #4338ca; }
+.badge-estado-muerto { background: #f1f5f9; color: #64748b; }
+
+/* Ficha del animal */
+.animal-top {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+@media (max-width: 860px) {
+    .animal-top { grid-template-columns: 1fr; }
+}
+
+.animal-foto {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+.animal-foto-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.inline-estado {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+.inline-estado select { flex: 1; }
+
+.animal-registros {
+    display: grid;
+    gap: 16px;
+}
+
+.row-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.row-form input, .row-form select { flex: 1; min-width: 120px; width: auto; }
+.row-form input[type="date"] { max-width: 160px; }
+
+/* ---------- Roles ---------- */
+.chip-rol-admin { background: #ede9fe; color: #6d28d9; }
+.chip-rol-operador { background: #e0f2fe; color: #0369a1; }
+
+/* ---------- Reportes ---------- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    border-left: 4px solid var(--border);
+}
+.stat-card span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.stat-card strong { font-size: 24px; }
+.stat-ingreso { border-left-color: #10b981; }
+.stat-ingreso strong { color: #047857; }
+.stat-gasto { border-left-color: #ef4444; }
+.stat-gasto strong { color: #b91c1c; }
+
+/* ============================================================
+   Responsive (celular y tablet)
+   ============================================================ */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 860px) {
+    .app-main { margin: 24px auto; padding: 0 16px; }
+
+    /* Barra superior: marca y usuario en una fila, navegación deslizable debajo */
+    .topbar { flex-wrap: wrap; padding: 10px 16px; gap: 8px; }
+    .topbar-brand { flex: 1; }
+    .topbar-user { gap: 10px; }
+    .topbar-nav {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        margin: 4px 0 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+    }
+    .nav-link { white-space: nowrap; }
+
+    .card { padding: 20px; }
+    .page-head h1 { font-size: 21px; }
+}
+
+@media (max-width: 520px) {
+    .app-main { margin: 16px auto; padding: 0 12px; }
+    .card { padding: 16px; }
+
+    .auth-card { padding: 26px 20px; }
+
+    /* Botones de acción en tabla: ocupan la fila a lo ancho y son fáciles de tocar */
+    .actions { flex-wrap: wrap; }
+    .actions .btn-sm { flex: 1; min-width: 92px; }
+
+    .topbar-user span { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .table th, .table td { padding: 9px 10px; }
+
+    .stat-card strong { font-size: 21px; }
+
+    /* Filas de formulario: cada control a lo ancho completo */
+    .row-form input, .row-form select { min-width: 100%; }
+    .row-form input[type="date"] { max-width: 100%; }
+    .row-form .btn { width: 100%; }
+}

@@ -14,12 +14,13 @@ return [
         'env'      => 'development', // 'development' | 'production'
     ],
     'db' => [
+        'driver'  => 'pgsql',        // 'pgsql' | 'mysql'
         'host'    => '127.0.0.1',
-        'port'    => 3306,
+        'port'    => 5432,            // PostgreSQL por defecto
         'name'    => 'balosoft',
-        'user'    => 'root',
-        'pass'    => 'admin',
-        'charset' => 'utf8mb4',
+        'user'    => 'postgres',
+        'pass'    => 'admin',        // <-- contraseña del usuario postgres
+        'charset' => 'UTF8',
     ],
     'session' => [
         'name'     => 'BALOSOFT_SID',

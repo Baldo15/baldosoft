@@ -67,6 +67,24 @@ function csrf_verify(?string $token): bool
 }
 
 /**
+ * Valida que una cadena tenga formato de fecha 'Y-m-d' real.
+ */
+function fecha_valida(string $fecha): bool
+{
+    $d = DateTimeImmutable::createFromFormat('Y-m-d', $fecha);
+
+    return $d !== false && $d->format('Y-m-d') === $fecha;
+}
+
+/**
+ * Formatea un valor numérico como moneda (pesos, sin decimales por defecto).
+ */
+function moneda(float|int|string|null $valor, int $decimales = 0): string
+{
+    return '$' . number_format((float) $valor, $decimales, ',', '.');
+}
+
+/**
  * Guarda un mensaje flash para mostrarlo tras una redirección.
  */
 function flash(string $key, ?string $message = null): ?string
