@@ -1,0 +1,2 @@
+# Impide el acceso directo por navegador a la carpeta de lógica.
+Require all denied
