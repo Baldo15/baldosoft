@@ -1,4 +1,8 @@
 # Las imágenes se sirven, pero aquí NO se ejecuta código (defensa en profundidad).
-php_flag engine off
+# php_flag solo existe con mod_php; en hostings con PHP-FPM (p. ej. InfinityFree)
+# provoca un error 500, por eso va condicionado.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
 RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .pht .phar
 AddType text/plain .php .phtml .phar

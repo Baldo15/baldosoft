@@ -80,8 +80,6 @@ $flashError = flash('error');
 
             <button type="submit" class="btn btn-primary">Ingresar</button>
         </form>
-
-        <p class="auth-hint">Usuario de prueba: <strong>admin</strong> / <strong>admin123</strong></p>
     </main>
 </body>
 </html>
