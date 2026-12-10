@@ -68,8 +68,7 @@ final class Usuario
                     'empresa' => $empresaId > 0 ? $empresaId : null,
                 ]);
         } catch (PDOException $e) {
-            // 23505 = violación de unicidad en PostgreSQL.
-            if ($e->getCode() === '23505') {
+            if (es_error_duplicado($e)) {
                 return ['El usuario o el correo ya están registrados.'];
             }
             throw $e;

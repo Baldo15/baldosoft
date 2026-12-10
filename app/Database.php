@@ -56,7 +56,7 @@ final class Database
             ]);
         } catch (PDOException $e) {
             throw new RuntimeException(
-                'No se pudo conectar a la base de datos. Verifica que PostgreSQL esté activo y que la base "balosoft" exista.',
+                'No se pudo conectar a la base de datos. Revisa los datos de conexión en app/config.php y que la base exista.',
                 (int) $e->getCode(),
                 $e,
             );

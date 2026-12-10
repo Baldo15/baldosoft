@@ -54,14 +54,17 @@ final class Animal
     /** Hembras de la finca, para el desplegable de madre. @return array<int, array<string,mixed>> */
     public static function hembrasDeFinca(int $empresaId, ?int $excluir = null): array
     {
-        $stmt = Database::connection()->prepare(
-            "SELECT animal_id, nombre
-             FROM animales
-             WHERE empresa_id = :e AND sexo = 'H'
-               AND (:x::int IS NULL OR animal_id <> :x)
-             ORDER BY nombre"
-        );
-        $stmt->execute(['e' => $empresaId, 'x' => $excluir]);
+        // SQL portable (PostgreSQL y MySQL): el filtro solo se añade si hay a quién excluir.
+        $sql    = "SELECT animal_id, nombre
+                   FROM animales
+                   WHERE empresa_id = :e AND sexo = 'H'";
+        $params = ['e' => $empresaId];
+        if ($excluir !== null) {
+            $sql          .= ' AND animal_id <> :x';
+            $params['x']   = $excluir;
+        }
+        $stmt = Database::connection()->prepare($sql . ' ORDER BY nombre');
+        $stmt->execute($params);
 
         return $stmt->fetchAll();
     }

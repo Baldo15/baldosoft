@@ -100,3 +100,21 @@ function flash(string $key, ?string $message = null): ?string
 
     return $value;
 }
+
+/**
+ * ¿La excepción es una violación de unicidad (registro duplicado)?
+ * PostgreSQL: SQLSTATE 23505 · MySQL/MariaDB: SQLSTATE 23000 con código 1062.
+ */
+function es_error_duplicado(PDOException $e): bool
+{
+    return $e->getCode() === '23505' || (int) ($e->errorInfo[1] ?? 0) === 1062;
+}
+
+/**
+ * ¿La excepción indica que el registro está en uso por otra tabla (FK)?
+ * PostgreSQL: SQLSTATE 23503 · MySQL/MariaDB: códigos 1451 / 1217.
+ */
+function es_error_en_uso(PDOException $e): bool
+{
+    return $e->getCode() === '23503' || in_array((int) ($e->errorInfo[1] ?? 0), [1451, 1217], true);
+}

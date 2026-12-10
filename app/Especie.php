@@ -69,7 +69,7 @@ final class Especie
                 ->prepare('INSERT INTO especies (empresa_id, nombre, tipo) VALUES (:e, :n, :t)')
                 ->execute(['e' => $empresaId, 'n' => $nombre, 't' => $tipo]);
         } catch (PDOException $ex) {
-            if ($ex->getCode() === '23505') {
+            if (es_error_duplicado($ex)) {
                 return ['Ya existe una especie con ese nombre en esta finca.'];
             }
             throw $ex;
@@ -86,7 +86,7 @@ final class Especie
                 ->prepare('DELETE FROM especies WHERE especie_id = :id AND empresa_id = :e')
                 ->execute(['id' => $especieId, 'e' => $empresaId]);
         } catch (PDOException $ex) {
-            if ($ex->getCode() === '23503') {
+            if (es_error_en_uso($ex)) {
                 return 'No se puede eliminar: la especie tiene animales o cultivos asociados.';
             }
             throw $ex;

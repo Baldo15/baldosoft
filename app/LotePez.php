@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Balosoft;
 
+use PDO;
 use PDOException;
 
 /**
@@ -122,15 +123,20 @@ final class LotePez
             return ['El peso debe ser numérico.'];
         }
 
-        // Upsert por (lote, periodo): un registro por mes.
-        Database::connection()->prepare(
-            'INSERT INTO lote_pez_registros (lote_id, periodo, comida_kg, peso_promedio, observaciones)
-             VALUES (:l, :p, :c, :pe, :o)
-             ON CONFLICT (lote_id, periodo)
-             DO UPDATE SET comida_kg = EXCLUDED.comida_kg,
-                           peso_promedio = EXCLUDED.peso_promedio,
-                           observaciones = EXCLUDED.observaciones'
-        )->execute([
+        // Upsert por (lote, periodo): un registro por mes. La sintaxis cambia según el motor.
+        $pdo = Database::connection();
+        $sql = 'INSERT INTO lote_pez_registros (lote_id, periodo, comida_kg, peso_promedio, observaciones)
+                VALUES (:l, :p, :c, :pe, :o) ';
+        $sql .= $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql'
+            ? 'ON DUPLICATE KEY UPDATE comida_kg = VALUES(comida_kg),
+                                       peso_promedio = VALUES(peso_promedio),
+                                       observaciones = VALUES(observaciones)'
+            : 'ON CONFLICT (lote_id, periodo)
+               DO UPDATE SET comida_kg = EXCLUDED.comida_kg,
+                             peso_promedio = EXCLUDED.peso_promedio,
+                             observaciones = EXCLUDED.observaciones';
+
+        $pdo->prepare($sql)->execute([
             'l'  => $loteId,
             'p'  => $periodo,
             'c'  => $comida !== '' ? (float) $comida : null,
